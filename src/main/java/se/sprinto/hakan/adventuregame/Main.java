@@ -14,9 +14,22 @@ public class Main {
     public static void main(String[] args) {
         UI ui = new ScannerUI();
         ui.showMessage("Välkommen till Äventyrsspelet!");
-        ui.showMessage("Version 1.0 av Håkan Gleissman");
+
+        AppInfo app = AppInfo.getInstance();
+        ui.showMessage("Version " + app.getProperty("app.version") + " av " + app.getProperty("app.author"));
+
         String name = ui.getInput("Ange ditt namn:");
-        Player player = new Player(name, 100, 0, 10);
+        Player player = new Player.Builder()
+                .name(name)
+                .health(100)
+                .score(0)
+                .strength(10)
+                .foundKey(false)
+                .defeatedEnemy(false)
+                .openedChest(false)
+                .foundSword(false)
+                .build();
+
 
         new StartRoom().enterRoom(player, ui);
 
